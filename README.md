@@ -6,9 +6,9 @@
 
 Radar Launch turns Solana's newest DEX pools into a readable, shareable risk feed for Indonesian users. Instead of showing a raw list of launches and inviting FOMO, it ranks the newest pools by transparent safety and momentum signals, explains the main risk flags in plain Indonesian, validates community links against common phishing patterns, and lets users share a warning that deep-links to a full token audit.
 
-![Radar Launch mobile](docs/screenshots/mobile.png)
-
-![Radar Launch token detail and community links](docs/screenshots-social/2-detail-mobile.png)
+| Live risk feed | Filters + social icons | Token detail + community links |
+|---|---|---|
+| <img src="https://radar-launch.vercel.app/screenshots/feed.png" width="260" alt="Radar Launch live Solana new-pool risk feed"> | <img src="https://radar-launch.vercel.app/screenshots/filters.png" width="260" alt="Radar Launch filters and validated social icons"> | <img src="https://radar-launch.vercel.app/screenshots/detail.png" width="260" alt="Radar Launch token detail with anti-phishing community links"> |
 
 ## Why this is Analytics, not a reskin of Cek Dulu
 
@@ -29,7 +29,7 @@ CoinGecko/GeckoTerminal onchain data is the core of the feed:
 - `GET /onchain/networks/solana/new_pools` discovers the newest Solana pools, including pool creation time, DEX, price, reserves/liquidity, FDV, volume, price change, and buy/sell transactions.
 - `GET /onchain/networks/solana/tokens/{address}/info` enriches each launch with mint/freeze authority, holders, developer holding, launchpad graduation, GT Score, description, and community metadata.
 - When `COINGECKO_API_KEY` is present in the server environment, the app calls CoinGecko Onchain at `https://pro-api.coingecko.com/api/v3/onchain` with the key in a server-side header. The key is never sent to the browser or committed to this repository.
-- Without a key, local development falls back to the public GeckoTerminal API, which is CoinGecko's onchain DEX data product. **For the hackathon submission, production must have the server key configured so the live demo is demonstrably using CoinGecko API rather than only the public fallback.**
+- Without a key, local development falls back to the public GeckoTerminal API, which is CoinGecko's onchain DEX data product. **Production has the server key configured: verified 11 Dec 2026, the live `/api/launches` response reports `CoinGecko Onchain new_pools` as its source.**
 - DexScreener token profiles supplement icons/social metadata, and RugCheck's public summary supplements LP-lock data for the top candidates. These are supporting sources; pool discovery and token enrichment are CoinGecko/GeckoTerminal-driven.
 - Safety and momentum scores are Radar Launch's own transparent calculations from the source data, not CoinGecko fields. Missing data is shown as a risk/unknown flag instead of being invented.
 

@@ -1,7 +1,8 @@
 'use strict';
-const assets = require('../lib/brand-assets');
-// Sajikan PNG brand (logo/apple-touch/favicon) dari base64 tertanam.
-// Diakses lewat rewrite vercel.json: /logo.png, /apple-touch-icon.png, /favicon-32.png
+const assets = { ...require('../lib/brand-assets'), ...require('../lib/screenshot-assets') };
+// Sajikan PNG brand + screenshot README dari base64 tertanam.
+// Diakses lewat rewrite vercel.json: /logo.png, /apple-touch-icon.png,
+// /favicon-32.png, /screenshots/feed.png, /screenshots/filters.png, /screenshots/detail.png
 module.exports = (req, res) => {
   const name = new URL(req.url, 'http://localhost').searchParams.get('name');
   const b64 = assets[name];

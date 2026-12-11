@@ -18,6 +18,18 @@
     {
       "source": "/favicon-32.png",
       "destination": "/api/asset?name=favicon-32"
+    },
+    {
+      "source": "/screenshots/feed.png",
+      "destination": "/api/asset?name=screenshot-feed"
+    },
+    {
+      "source": "/screenshots/filters.png",
+      "destination": "/api/asset?name=screenshot-filters"
+    },
+    {
+      "source": "/screenshots/detail.png",
+      "destination": "/api/asset?name=screenshot-detail"
     }
   ]
 }

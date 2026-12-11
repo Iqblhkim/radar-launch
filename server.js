@@ -1,8 +1,8 @@
 'use strict';
 const http=require('http'),fs=require('fs'),path=require('path');
 const {launches}=require('./lib/data');
-const brandAssets=require('./lib/brand-assets');
-const BRAND_ROUTES={'/logo.png':'logo','/apple-touch-icon.png':'apple-touch-icon','/favicon-32.png':'favicon-32'};
+const brandAssets={...require('./lib/brand-assets'),...require('./lib/screenshot-assets')};
+const BRAND_ROUTES={'/logo.png':'logo','/apple-touch-icon.png':'apple-touch-icon','/favicon-32.png':'favicon-32','/screenshots/feed.png':'screenshot-feed','/screenshots/filters.png':'screenshot-filters','/screenshots/detail.png':'screenshot-detail'};
 const port=process.env.PORT||8791;
 const server=http.createServer(async(req,res)=>{
  const url=new URL(req.url,'http://x');
