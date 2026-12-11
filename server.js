@@ -1,9 +1,13 @@
 'use strict';
 const http=require('http'),fs=require('fs'),path=require('path');
 const {launches}=require('./lib/data');
+const brandAssets=require('./lib/brand-assets');
+const BRAND_ROUTES={'/logo.png':'logo','/apple-touch-icon.png':'apple-touch-icon','/favicon-32.png':'favicon-32'};
 const port=process.env.PORT||8791;
 const server=http.createServer(async(req,res)=>{
  const url=new URL(req.url,'http://x');
+ const brand=BRAND_ROUTES[url.pathname]||(url.pathname==='/api/asset'?url.searchParams.get('name'):null);
+ if(brand&&brandAssets[brand]){const buf=Buffer.from(brandAssets[brand],'base64');res.writeHead(200,{'content-type':'image/png','content-length':buf.length,'cache-control':'public, max-age=86400, immutable'});res.end(buf);return}
  if(url.pathname==='/api/launches'){try{const d=await launches(url.searchParams.get('force')==='1',url.searchParams.get('stage')==='fast'?'fast':'full');res.writeHead(200,{'content-type':'application/json','cache-control':'public,max-age=30'});res.end(JSON.stringify(d))}catch(e){res.writeHead(502,{'content-type':'application/json'});res.end(JSON.stringify({error:String(e.message||e)}))}return}
  if(url.pathname==='/api/health'){res.writeHead(200,{'content-type':'application/json'});res.end(JSON.stringify({ok:true}));return}
  const pub=path.join(__dirname,'public');
