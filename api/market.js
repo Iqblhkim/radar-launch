@@ -4,7 +4,9 @@
 // (yang tidak didukung langsung sumber diagregasi di lib/market.js dari candle dasar;
 // alias lama 1h/1j/4h/4j/1d diterima, tf asing jatuh ke 1m).
 const { poolMarket } = require('../lib/market');
+const { rateLimited } = require('../lib/ratelimit');
 module.exports = async (req, res) => {
+  if (rateLimited(req, 120)) return res.status(429).json({ error: 'Terlalu banyak permintaan. Tunggu sebentar.' });
   try {
     const q = req.query || {};
     const d = await poolMarket(q.pool, q.mint, q.tf || '1m');

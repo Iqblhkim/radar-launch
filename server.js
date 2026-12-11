@@ -15,9 +15,9 @@ const server=http.createServer(async(req,res)=>{
  if(url.pathname==='/api/swap'&&req.method==='POST'){let raw='';req.on('data',c=>{raw+=c;if(raw.length>300000)req.destroy()});req.on('end',async()=>{try{const b=JSON.parse(raw||'{}');const d=b.action==='order'?await getOrder(b):b.action==='execute'?await executeOrder(b):(()=>{throw new Error('action tidak dikenal')})();res.writeHead(200,{'content-type':'application/json'});res.end(JSON.stringify(d))}catch(e){res.writeHead(400,{'content-type':'application/json'});res.end(JSON.stringify({error:String(e.message||e)}))}});return}
  if(url.pathname==='/api/health'){res.writeHead(200,{'content-type':'application/json'});res.end(JSON.stringify({ok:true}));return}
  const pub=path.join(__dirname,'public');
- const rel=url.pathname==='/'?'index.html':decodeURIComponent(url.pathname.slice(1));
+ let rel;try{rel=url.pathname==='/'?'index.html':decodeURIComponent(url.pathname.slice(1))}catch{res.writeHead(400);return res.end('Bad request')}
  const file=path.normalize(path.join(pub,rel));
- if(!file.startsWith(pub)){res.writeHead(403);return res.end('Forbidden')}
+ if(file!==pub&&!file.startsWith(pub+path.sep)){res.writeHead(403);return res.end('Forbidden')}
  const types={'.html':'text/html; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.ico':'image/x-icon','.css':'text/css','.js':'text/javascript'};
  fs.readFile(file,(err,buf)=>{if(err){res.writeHead(404,{'content-type':'text/plain; charset=utf-8'});return res.end('Tidak ditemukan')}res.writeHead(200,{'content-type':types[path.extname(file)]||'application/octet-stream'});res.end(buf)});
 });
