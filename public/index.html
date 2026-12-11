@@ -24,7 +24,9 @@ a{color:#7dd3fc;text-decoration:none}button,input,select{font:inherit}
 .pos{color:#4ade80}.neg{color:#f87171}.flags{font-size:12px;color:#fbbf24;margin-top:4px}
 .drawer{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:40;display:none}.drawer.open{display:block}.sheet{position:absolute;right:0;top:0;height:100%;width:min(520px,94vw);background:#0a1220;border-left:1px solid #26374d;padding:22px;overflow:auto}
 .sheet h2{margin:4px 0}.kv{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}.kv div{background:#0e1929;border:1px solid #1e3047;border-radius:13px;padding:12px}.kv small{color:#8fa3ba;display:block}.links{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.links a{border:1px solid #2a3b52;padding:9px 12px;border-radius:999px;background:#101b2a}
-.close{float:right}.empty{text-align:center;color:#8fa3ba;padding:50px}.foot{color:#71869e;font-size:13px;line-height:1.6;padding:24px 0 40px}
+.close{float:right}.empty{text-align:center;color:#8fa3ba;padding:50px}
+.skel{height:76px;border-radius:16px;margin-bottom:9px;background:linear-gradient(100deg,#0b1320 40%,#142238 50%,#0b1320 60%);background-size:200% 100%;animation:sh 1.3s infinite;border:1px solid #1b2a3e}@keyframes sh{to{background-position:-200% 0}}
+.stage{font-size:12px;color:#fcd34d}.foot{color:#71869e;font-size:13px;line-height:1.6;padding:24px 0 40px}
 @media(max-width:850px){.hero{display:block}.warn{max-width:none;margin-top:16px}.stats{grid-template-columns:1fr 1fr}.filters{grid-template-columns:1fr 1fr}.tablehead{display:none}.row{grid-template-columns:1.6fr .8fr .9fr}.hideM{display:none}}
 </style></head><body>
 <header class="top"><div class="wrap nav"><div class="logo">R</div><div class="brand"><b>Radar Launch</b><small>Solana new pools • risiko dulu, FOMO belakangan</small></div><div class="live"><span class="dot"></span><span id="updated">Memuat data live…</span></div></div></header>
@@ -45,7 +47,7 @@ a{color:#7dd3fc;text-decoration:none}button,input,select{font:inherit}
 <div class="toggles"><label><input type="checkbox" id="auth"> Mint + freeze mati</label><label><input type="checkbox" id="social"> Ada sosial</label><label><input type="checkbox" id="grad"> Graduated</label><label><input type="checkbox" id="hideBad"> Sembunyikan risiko tinggi</label><button class="btn" id="refresh">↻ Refresh</button></div>
 </section>
 <div class="tablehead"><span>Token</span><span>Umur</span><span>Likuiditas</span><span>Volume 1j</span><span>FDV</span><span>Skor aman</span><span>Momentum</span></div>
-<section id="list"><div class="empty">Mengambil pool Solana terbaru…</div></section>
+<section id="list"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></section>
 <p class="foot" id="source"></p>
 </main>
 <div class="drawer" id="drawer"><div class="sheet" id="sheet"></div></div>
@@ -55,7 +57,20 @@ const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,
 const money=v=>v==null||!isFinite(v)?'—':'$'+Intl.NumberFormat('en',{notation:'compact',maximumFractionDigits:2}).format(v);
 const age=m=>m==null?'—':m<60?m+' mnt':m<1440?(m/60).toFixed(1)+' jam':(m/1440).toFixed(1)+' hari';
 const cls=s=>s>=70?'good':s>=50?'mid':'bad',color=s=>s>=70?'#22c55e':s>=50?'#f59e0b':'#ef4444';
-async function load(force=false){$('updated').textContent='Memuat…';try{const r=await fetch('/api/launches'+(force?'?force=1':''));const d=await r.json();if(!r.ok)throw Error(d.error||r.status);TOKENS=d.tokens;$('updated').textContent='Live • '+new Date(d.updatedAt).toLocaleTimeString('id-ID');$('source').textContent='Sumber: '+d.source+'. Data bisa terlambat ±1 menit dan holder token sangat baru sering belum tersedia. Skor adalah ringkasan risiko, bukan jaminan aman/profit.';stats();render()}catch(e){$('list').innerHTML='<div class="empty">Data live gagal dimuat: '+esc(e.message)+'<br><button class="btn" onclick="load(true)">Coba lagi</button></div>'}}
+const CEK_DULU='https://cek-dulu-two.vercel.app';
+function applyData(d,label){TOKENS=d.tokens;$('updated').innerHTML=label+' • '+new Date(d.updatedAt).toLocaleTimeString('id-ID')+(d.stage==='fast'?' <span class="stage">skor awal, detail menyusul…</span>':'');$('source').textContent='Sumber: '+d.source+'. Diambil '+new Date(d.updatedAt).toLocaleString('id-ID')+'. Data bisa terlambat ±1 menit dan holder token sangat baru sering belum tersedia. LP lock dicek untuk kandidat teratas; klik token lalu "Cek Dulu" untuk audit penuh. Skor adalah ringkasan risiko, bukan jaminan aman/profit.';stats();render()}
+async function fetchStage(q){const r=await fetch('/api/launches'+q);const d=await r.json();if(!r.ok)throw Error(d.error||r.status);return d}
+async function load(force=false){
+ /* Progresif: snapshot lokal -> tahap cepat (pool saja) -> tahap full. */
+ if(!TOKENS.length){try{const snap=JSON.parse(localStorage.getItem('radar-snap')||'null');if(snap&&snap.tokens&&snap.tokens.length)applyData(snap,'Cache terakhir')}catch{}}
+ $('updated').textContent=TOKENS.length?'Memperbarui…':'Memuat…';
+ try{
+  if(!force){try{applyData(await fetchStage('?stage=fast'),'Live')}catch{}}
+  const d=await fetchStage(force?'?force=1':'');
+  applyData(d,d.stale?'Live (cache, refresh di belakang)':'Live');
+  try{localStorage.setItem('radar-snap',JSON.stringify(d))}catch{}
+ }catch(e){if(!TOKENS.length)$('list').innerHTML='<div class="empty">Data live gagal dimuat: '+esc(e.message)+'<br><button class="btn" onclick="load(true)">Coba lagi</button></div>';else $('updated').textContent='Gagal refresh — menampilkan data terakhir'}
+}
 function stats(){$('sCount').textContent=TOKENS.length;$('sGood').textContent=TOKENS.filter(t=>t.safetyScore>=70).length;$('sAuth').textContent=TOKENS.filter(t=>t.mintAuthority==='no'&&t.freezeAuthority==='no').length;$('sLiq').textContent=TOKENS.filter(t=>(t.liquidityUsd||0)>=10000).length}
 function filtered(){let a=[...TOKENS];const q=$('q').value.toLowerCase();
  if(preset==='watch')a=a.filter(t=>t.safetyScore>=60);if(preset==='early')a=a.filter(t=>t.ageMin<=60);if(preset==='liq')a=a.filter(t=>(t.liquidityUsd||0)>=10000);if(preset==='safe')a=a.filter(t=>t.mintAuthority==='no'&&t.freezeAuthority==='no');if(preset==='grad')a=a.filter(t=>t.graduated);if(preset==='fav')a=a.filter(t=>favs.has(t.mint));
@@ -71,14 +86,18 @@ function render(){const a=filtered();$('list').innerHTML=a.length?a.map(t=>`<art
 function detail(mint){const t=TOKENS.find(x=>x.mint===mint);if(!t)return;const auth=v=>v==='no'?'✅ Mati':v==='yes'?'🚨 Aktif':'❔ Belum diketahui';
 $('sheet').innerHTML=`<button class="btn close" onclick="closeD()">✕</button><div class="token">${t.image?`<img src="${esc(t.image)}">`:`<div class="avatar">${esc(t.symbol[0])}</div>`}<div><h2>${esc(t.name)} <span class="muted">$${esc(t.symbol)}</span></h2><small>${esc(t.dex)} • umur ${age(t.ageMin)}</small></div></div>
 <p><span class="badge ${cls(t.safetyScore)}">${t.verdict} • Skor aman ${t.safetyScore}/100</span> <span class="badge mid">Momentum ${t.momentumScore}/100</span></p>
-<div class="kv"><div><small>Likuiditas</small><b>${money(t.liquidityUsd)}</b></div><div><small>FDV</small><b>${money(t.fdvUsd)}</b></div><div><small>Volume 1 jam</small><b>${money(t.volumeH1Usd)}</b></div><div><small>Buy / Sell 1 jam</small><b>${t.buysH1} / ${t.sellsH1}</b></div><div><small>Mint authority</small><b>${auth(t.mintAuthority)}</b></div><div><small>Freeze authority</small><b>${auth(t.freezeAuthority)}</b></div><div><small>Holder</small><b>${t.holders??'Belum tersedia'}</b></div><div><small>Dev holding</small><b>${t.devHoldingPct==null?'—':Number(t.devHoldingPct).toFixed(2)+'%'}</b></div><div><small>Graduation</small><b>${t.graduated?'Sudah graduated':t.graduationPct==null?'—':Math.round(t.graduationPct)+'%'}</b></div><div><small>GT Score</small><b>${t.gtScore??'Belum tersedia'}</b></div></div>
+<div class="kv"><div><small>Likuiditas</small><b>${money(t.liquidityUsd)}</b></div><div><small>FDV</small><b>${money(t.fdvUsd)}</b></div><div><small>Volume 1 jam</small><b>${money(t.volumeH1Usd)}</b></div><div><small>Buy / Sell 1 jam</small><b>${t.buysH1} / ${t.sellsH1}</b></div><div><small>Mint authority</small><b>${auth(t.mintAuthority)}</b></div><div><small>Freeze authority</small><b>${auth(t.freezeAuthority)}</b></div><div><small>Holder</small><b>${t.holders??'Belum tersedia'}</b></div><div><small>Dev holding</small><b>${t.devHoldingPct==null?'—':Number(t.devHoldingPct).toFixed(2)+'%'}</b></div><div><small>Graduation</small><b>${t.graduated?'Sudah graduated':t.graduationPct==null?'—':Math.round(t.graduationPct)+'%'}</b></div><div><small>GT Score</small><b>${t.gtScore??'Belum tersedia'}</b></div><div><small>LP terkunci (RugCheck)</small><b>${t.lpLockedPct==null?(t.lpChecked?'Data kosong':'Belum dicek — audit di Cek Dulu'):Number(t.lpLockedPct).toFixed(1)+'%'}</b></div><div><small>Metadata</small><b>${t.metadataMutable===true?'⚠️ Bisa diubah':'Belum dicek / tidak ada flag'}</b></div></div>
 <h3>Yang bagus</h3><p>${t.good.length?t.good.map(x=>'✅ '+esc(x)).join('<br>'):'Belum ada sinyal kuat.'}</p><h3>Risiko / belum jelas</h3><p>${t.flags.length?t.flags.map(x=>'⚠️ '+esc(x)).join('<br>'):'Tidak ada flag besar dari data yang tersedia.'}</p>
 <p class="muted">Mint<br><span class="mint">${t.mint}</span></p>
-<div class="links"><button class="btn" onclick="copyMint('${t.mint}')">Salin mint</button><button class="btn" onclick="toggleFav('${t.mint}')">${favs.has(t.mint)?'★ Di watchlist':'☆ Watchlist'}</button><a target="_blank" href="https://dexscreener.com/solana/${t.pool}">DexScreener ↗</a><a target="_blank" href="https://www.geckoterminal.com/solana/pools/${t.pool}">GeckoTerminal ↗</a><a target="_blank" href="https://rugcheck.xyz/tokens/${t.mint}">RugCheck ↗</a><a target="_blank" href="https://solscan.io/token/${t.mint}">Solscan ↗</a>${t.mint.endsWith('pump')?`<a target="_blank" href="https://pump.fun/coin/${t.mint}">pump.fun ↗</a>`:''}</div>
+<div class="links"><a target="_blank" style="background:#14532d;border-color:#22c55e;color:#dcfce7;font-weight:800" href="${CEK_DULU}/?q=${t.mint}">🛡️ Cek Dulu — audit penuh ↗</a><button class="btn" onclick="shareToken('${t.mint}')">📋 Bagikan peringatan</button><button class="btn" onclick="copyMint('${t.mint}')">Salin mint</button><button class="btn" onclick="toggleFav('${t.mint}')">${favs.has(t.mint)?'★ Di watchlist':'☆ Watchlist'}</button><a target="_blank" href="https://dexscreener.com/solana/${t.pool}">DexScreener ↗</a><a target="_blank" href="https://www.geckoterminal.com/solana/pools/${t.pool}">GeckoTerminal ↗</a><a target="_blank" href="https://rugcheck.xyz/tokens/${t.mint}">RugCheck ↗</a><a target="_blank" href="https://solscan.io/token/${t.mint}">Solscan ↗</a>${t.mint.endsWith('pump')?`<a target="_blank" href="https://pump.fun/coin/${t.mint}">pump.fun ↗</a>`:''}</div>
 <p class="warn" style="max-width:none">Checklist sebelum masuk: likuiditas cukup untuk keluar, mint/freeze mati, holder tidak terkonsentrasi, sosial asli, dan ukuran posisi siap hilang 100%.</p>`;
 $('drawer').classList.add('open')}
 function closeD(){$('drawer').classList.remove('open')}
 function copyMint(m){navigator.clipboard.writeText(m);alert('Mint tersalin')}
+async function shareToken(mint){const t=TOKENS.find(x=>x.mint===mint);if(!t)return;
+ const text='⚠️ Radar Launch: '+t.name+' ($'+t.symbol+') — '+t.verdict+', skor aman '+t.safetyScore+'/100, likuiditas '+money(t.liquidityUsd)+', umur '+age(t.ageMin)+(t.flags.length?'\nRisiko: '+t.flags.slice(0,3).join('; '):'')+'\nAudit penuh: '+CEK_DULU+'/?q='+t.mint+'\nBukan sinyal beli.';
+ try{if(navigator.share){await navigator.share({title:'Radar Launch',text});return}throw 0}
+ catch{try{await navigator.clipboard.writeText(text);alert('Teks peringatan tersalin — tempel di grup')}catch{alert(text)}}}
 function toggleFav(m){favs.has(m)?favs.delete(m):favs.add(m);localStorage.setItem('radar-favs',JSON.stringify([...favs]));render();detail(m)}
 $('drawer').onclick=e=>{if(e.target.id==='drawer')closeD()};
 document.querySelectorAll('#presets .chip').forEach(b=>b.onclick=()=>{document.querySelectorAll('#presets .chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');preset=b.dataset.p;render()});
