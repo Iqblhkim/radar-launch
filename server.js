@@ -1,6 +1,8 @@
 'use strict';
 const http=require('http'),fs=require('fs'),path=require('path');
 const {launches}=require('./lib/data');
+const {poolMarket}=require('./lib/market');
+const {getOrder,executeOrder}=require('./lib/swap');
 const brandAssets={...require('./lib/brand-assets'),...require('./lib/screenshot-assets')};
 const BRAND_ROUTES={'/logo.png':'logo','/apple-touch-icon.png':'apple-touch-icon','/favicon-32.png':'favicon-32','/screenshots/feed.png':'screenshot-feed','/screenshots/filters.png':'screenshot-filters','/screenshots/detail.png':'screenshot-detail'};
 const port=process.env.PORT||8791;
@@ -9,6 +11,8 @@ const server=http.createServer(async(req,res)=>{
  const brand=BRAND_ROUTES[url.pathname]||(url.pathname==='/api/asset'?url.searchParams.get('name'):null);
  if(brand&&brandAssets[brand]){const buf=Buffer.from(brandAssets[brand],'base64');res.writeHead(200,{'content-type':'image/png','content-length':buf.length,'cache-control':'public, max-age=86400, immutable'});res.end(buf);return}
  if(url.pathname==='/api/launches'){try{const d=await launches(url.searchParams.get('force')==='1',url.searchParams.get('stage')==='fast'?'fast':'full');res.writeHead(200,{'content-type':'application/json','cache-control':'public,max-age=30'});res.end(JSON.stringify(d))}catch(e){res.writeHead(502,{'content-type':'application/json'});res.end(JSON.stringify({error:String(e.message||e)}))}return}
+ if(url.pathname==='/api/market'){try{const d=await poolMarket(url.searchParams.get('pool'),url.searchParams.get('mint'),url.searchParams.get('tf')||'1m');res.writeHead(200,{'content-type':'application/json','cache-control':'public,max-age=10'});res.end(JSON.stringify(d))}catch(e){res.writeHead(400,{'content-type':'application/json'});res.end(JSON.stringify({error:String(e.message||e)}))}return}
+ if(url.pathname==='/api/swap'&&req.method==='POST'){let raw='';req.on('data',c=>{raw+=c;if(raw.length>300000)req.destroy()});req.on('end',async()=>{try{const b=JSON.parse(raw||'{}');const d=b.action==='order'?await getOrder(b):b.action==='execute'?await executeOrder(b):(()=>{throw new Error('action tidak dikenal')})();res.writeHead(200,{'content-type':'application/json'});res.end(JSON.stringify(d))}catch(e){res.writeHead(400,{'content-type':'application/json'});res.end(JSON.stringify({error:String(e.message||e)}))}});return}
  if(url.pathname==='/api/health'){res.writeHead(200,{'content-type':'application/json'});res.end(JSON.stringify({ok:true}));return}
  const pub=path.join(__dirname,'public');
  const rel=url.pathname==='/'?'index.html':decodeURIComponent(url.pathname.slice(1));

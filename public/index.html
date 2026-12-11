@@ -26,6 +26,9 @@ a{color:#7dd3fc;text-decoration:none}button,input,select{font:inherit}
 .tablehead{color:#7f93aa;font-size:12px;text-transform:uppercase;letter-spacing:.06em;padding:12px 14px}
 .row{background:#0b1320;border:1px solid #1b2a3e;border-radius:16px;padding:13px 14px;margin-bottom:9px;cursor:pointer;transition:.18s}.row:hover{border-color:#2f6f4e;transform:translateY(-1px)}
 .token{display:flex;gap:11px;min-width:0}.token img,.avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#16263a;flex:none}.avatar{display:grid;place-items:center;font-weight:800;color:#7dd3fc}
+.tokenHead{align-items:center;gap:16px;padding-right:44px}.tokenHead img.tokenLogoBig,.avatarBig{width:84px;height:84px;border-radius:50%;object-fit:cover;background:linear-gradient(145deg,#16263a,#0e2a1e);border:2px solid #22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.14),0 10px 28px rgba(0,0,0,.4);flex:none}
+.avatarBig{display:grid;place-items:center;font-size:36px;font-weight:900;color:#7dd3fc}
+.tokenHead h2{font-size:26px;line-height:1.15;overflow-wrap:anywhere}
 .token b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.token small,.muted{color:#8fa3ba}.mint{font-family:ui-monospace,monospace;font-size:11px}
 .score{display:flex;align-items:center;gap:8px}.ring{--v:50;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--v)*1%),#1e293b 0);position:relative;font-weight:800;font-size:13px}.ring:before{content:"";position:absolute;inset:5px;background:#0b1320;border-radius:50%}.ring span{position:relative}
 .badge{display:inline-block;padding:4px 8px;border-radius:999px;font-size:11px;font-weight:800}.good{background:#052e16;color:#86efac}.mid{background:#422006;color:#fde68a}.bad{background:#450a0a;color:#fca5a5}
@@ -34,6 +37,26 @@ a{color:#7dd3fc;text-decoration:none}button,input,select{font:inherit}
 .community{margin:18px 0}.communityHead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.communityHead h3{margin:0}.unverified{background:#422006;color:#fde68a;border:1px solid #854d0e;border-radius:999px;padding:3px 8px;font-size:11px;font-weight:800}
 .communityLinks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px}.communityLink{display:flex;align-items:center;gap:10px;border:1px solid #2a3b52;background:#101b2a;border-radius:13px;padding:11px 12px;color:#e8eef7;min-width:0}.communityLink:hover{border-color:#38bdf8}.communityLink svg{width:20px;height:20px;fill:currentColor;flex:none}.communityLink b,.communityLink small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.communityLink small{color:#8fa3ba;font-size:11px}.communityNote{color:#fcd34d;font-size:12px;line-height:1.5;margin-top:9px}
 @media(max-width:520px){.communityLinks{grid-template-columns:1fr}}
+.mkt{margin:16px 0;background:#0a1424;border:1px solid #1e3047;border-radius:16px;padding:14px}
+.mktHead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.mktHead h3{margin:0 auto 0 0}
+.tfScroll{flex:1 1 100%;display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.tfBtn{flex:0 0 auto;white-space:nowrap;border:1px solid #2a3b52;background:#101b2a;color:#b8c7da;border-radius:999px;padding:5px 10px;cursor:pointer;font-size:13px}.tfBtn.active{background:#14532d;border-color:#22c55e;color:#dcfce7;font-weight:800}
+.priceBig{font-size:26px;font-weight:800;margin:8px 0 2px;word-break:break-all}
+#chart{width:100%;height:260px;display:block;background:#070d16;border:1px solid #16263a;border-radius:12px;margin-top:10px}
+.chartMeta{display:flex;gap:14px;flex-wrap:wrap;color:#8fa3ba;font-size:12px;margin-top:8px}
+.bsBar{height:8px;border-radius:99px;background:#450a0a;overflow:hidden;margin:10px 0 4px}.bsBar i{display:block;height:100%;background:#22c55e}
+.txTable{width:100%;border-collapse:collapse;font-size:13px}.txTable th{color:#7f93aa;text-align:left;font-size:11px;text-transform:uppercase;padding:6px 4px}.txTable td{padding:7px 4px;border-top:1px solid #16263a;vertical-align:top}
+.txBuy{color:#4ade80;font-weight:800}.txSell{color:#f87171;font-weight:800}
+.swapTabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.swapTab{border:1px solid #2a3b52;background:#101b2a;color:#b8c7da;border-radius:12px;padding:11px;cursor:pointer;font-weight:800}
+.swapTab.buy.active{background:#052e16;border-color:#22c55e;color:#86efac}.swapTab.sell.active{background:#450a0a;border-color:#ef4444;color:#fca5a5}
+.swapRow{display:flex;gap:8px}.swapRow input{flex:1;min-width:0;background:#070d16;color:#e8eef7;border:1px solid #26374d;border-radius:11px;padding:12px;font-size:16px}
+.quick{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}.quick button{border:1px solid #2a3b52;background:#101b2a;color:#b8c7da;border-radius:99px;padding:5px 11px;cursor:pointer;font-size:13px}
+.swapBtn{width:100%;border:0;border-radius:12px;padding:14px;font-weight:900;font-size:16px;cursor:pointer;margin-top:10px;background:linear-gradient(90deg,#22c55e,#38bdf8);color:#04120a}
+.swapBtn:disabled{opacity:.45;cursor:not-allowed}.swapBtn.sell{background:linear-gradient(90deg,#ef4444,#f59e0b);color:#1a0505}
+.quoteBox{background:#070d16;border:1px solid #1e3047;border-radius:12px;padding:12px;margin-top:10px;font-size:14px;line-height:1.65}
+.feeNote{color:#fcd34d;font-size:13px;line-height:1.55}
+.walletBtn{width:100%;border:1px solid #7c5cff;background:#1b1440;color:#ddd6fe;border-radius:12px;padding:12px;font-weight:800;cursor:pointer}
 .drawer{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:40;display:none}.drawer.open{display:block}.sheet{position:absolute;right:0;top:0;height:100%;width:min(520px,94vw);background:#0a1220;border-left:1px solid #26374d;padding:22px;overflow:auto}
 .sheet h2{margin:4px 0}.kv{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}.kv div{background:#0e1929;border:1px solid #1e3047;border-radius:13px;padding:12px}.kv small{color:#8fa3ba;display:block}.links{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.links a{border:1px solid #2a3b52;padding:9px 12px;border-radius:999px;background:#101b2a}
 .close{float:right}.empty{text-align:center;color:#8fa3ba;padding:50px}
@@ -70,6 +93,14 @@ const money=v=>v==null||!isFinite(v)?'—':'$'+Intl.NumberFormat('en',{notation:
 const age=m=>m==null?'—':m<60?m+' mnt':m<1440?(m/60).toFixed(1)+' jam':(m/1440).toFixed(1)+' hari';
 const cls=s=>s>=70?'good':s>=50?'mid':'bad',color=s=>s>=70?'#22c55e':s>=50?'#f59e0b':'#ef4444';
 const CEK_DULU='https://cek-dulu-two.vercel.app';
+/* Timeframe chart persis permintaan user: kunci API -> label chip.
+   Yang tidak didukung langsung sumber diagregasi server dari candle dasar.
+   Alias deep link lama tf=1h berarti 1 jam. */
+const TFS=[['1m','1m'],['2m','2m'],['3m','3m'],['4m','4m'],['5m','5m'],['10m','10m'],['15m','15m'],['30m','30m'],['1jm','1jm'],['2jm','2jm'],['3jm','3jm'],['4jm','4jm'],['1hari','1 hari'],['2hari','2 hari'],['3hari','3 hari'],['1bulan','1 bulan'],['1tahun','1 tahun']].map(([tf,label])=>[tf,label,'Candle '+label.replace('jm',' jam').replace(/m$/,' menit')]);
+const tfLabel=tf=>(TFS.find(x=>x[0]===tf)||[])[1]||tf;
+/* Logo token: gambar asli bila ada, fallback inisial bila kosong/gagal muat. */
+const tokenLogo=(t,big=false)=>{const ini=esc(String(t.symbol||t.name||'?').trim()[0]?.toUpperCase()||'?'),cls=big?'avatarBig':'avatar';
+ return t.image?`<img class="${big?'tokenLogoBig':''}" src="${esc(t.image)}" alt="Logo ${esc(t.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-i="${ini}" data-c="${cls}" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:this.dataset.c,textContent:this.dataset.i}))">`:`<div class="${cls}" aria-hidden="true">${ini}</div>`};
 const SOCIAL_ICON={
  x:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z"/></svg>',
  discord:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.37a19.8 19.8 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.3 18.3 0 0 0-5.487 0 13 13 0 0 0-.617-1.25.08.08 0 0 0-.079-.037A19.7 19.7 0 0 0 3.677 4.37a.1.1 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.08.08 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.08.08 0 0 0 .084-.028 14 14 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13 13 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10 10 0 0 0 .372-.292.07.07 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.07.07 0 0 1 .078.01q.181.149.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.08.08 0 0 0 .084.028 19.8 19.8 0 0 0 6.002-3.03.08.08 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.06.06 0 0 0-.031-.03M8.02 15.33c-1.182 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418m7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418"/></svg>',
@@ -91,6 +122,7 @@ async function load(force=false){
   const d=await fetchStage(force?'?force=1':'');
   applyData(d,d.stale?'Live (cache, refresh di belakang)':'Live');
   try{localStorage.setItem('radar-snap',JSON.stringify(d))}catch{}
+  const qp=new URLSearchParams(location.search),want=qp.get('token'),qtf={'1h':'1jm','4h':'4jm','1j':'1jm','4j':'4jm','1d':'1hari'}[qp.get('tf')]||qp.get('tf');if(TFS.some(x=>x[0]===qtf))curTf=qtf;if(want&&!curMint&&TOKENS.some(t=>t.mint===want)){detail(want);if(qp.get('quote')==='1')setTimeout(getQuote,600)}
  }catch(e){if(!TOKENS.length)$('list').innerHTML='<div class="empty">Data live gagal dimuat: '+esc(e.message)+'<br><button class="btn" onclick="load(true)">Coba lagi</button></div>';else $('updated').textContent='Gagal refresh — menampilkan data terakhir'}
 }
 function stats(){$('sCount').textContent=TOKENS.length;$('sGood').textContent=TOKENS.filter(t=>t.safetyScore>=70).length;$('sAuth').textContent=TOKENS.filter(t=>t.mintAuthority==='no'&&t.freezeAuthority==='no').length;$('sLiq').textContent=TOKENS.filter(t=>(t.liquidityUsd||0)>=10000).length}
@@ -99,23 +131,150 @@ function filtered(){let a=[...TOKENS];const q=$('q').value.toLowerCase();
  a=a.filter(t=>(!q||(t.name+' '+t.symbol+' '+t.mint).toLowerCase().includes(q))&&(t.liquidityUsd||0)>=+$('minLiq').value&&(!+$('maxAge').value||t.ageMin<=+$('maxAge').value)&&t.volumeH1Usd>=+$('minVol').value&&(!$('auth').checked||(t.mintAuthority==='no'&&t.freezeAuthority==='no'))&&(!$('social').checked||t.hasSocials)&&(!$('grad').checked||t.graduated)&&(!$('hideBad').checked||t.safetyScore>=50));
  const s=$('sort').value;a.sort((x,y)=>s==='new'?x.ageMin-y.ageMin:s==='safety'?y.safetyScore-x.safetyScore:s==='momentum'?y.momentumScore-x.momentumScore:s==='liq'?(y.liquidityUsd||0)-(x.liquidityUsd||0):y.volumeH1Usd-x.volumeH1Usd);return a}
 function render(){const a=filtered();$('list').innerHTML=a.length?a.map(t=>`<article class="row" onclick="detail('${t.mint}')">
-<div class="token">${t.image?`<img src="${esc(t.image)}" onerror="this.outerHTML='<div class=avatar>${esc(t.symbol[0]||'?')}</div>'">`:`<div class="avatar">${esc(t.symbol[0]||'?')}</div>`}<div><b>${esc(t.name)} <span class="muted">$${esc(t.symbol)}</span> ${favs.has(t.mint)?'★':''}</b><small>${esc(t.dex)} • ${esc(t.quote)} ${t.graduated?'• Graduated':t.graduationPct!=null?'• Curve '+Math.round(t.graduationPct)+'%':''}</small><br><small class="mint">${t.mint.slice(0,6)}…${t.mint.slice(-6)}</small>${socialIcons(t)}<div class="flags">${esc(t.flags.slice(0,2).join(' • '))}</div></div></div>
+<div class="token">${tokenLogo(t)}<div><b>${esc(t.name)} <span class="muted">$${esc(t.symbol)}</span> ${favs.has(t.mint)?'★':''}</b><small>${esc(t.dex)} • ${esc(t.quote)} ${t.graduated?'• Graduated':t.graduationPct!=null?'• Curve '+Math.round(t.graduationPct)+'%':''}</small><br><small class="mint">${t.mint.slice(0,6)}…${t.mint.slice(-6)}</small>${socialIcons(t)}<div class="flags">${esc(t.flags.slice(0,2).join(' • '))}</div></div></div>
 <div>${age(t.ageMin)}<br><small class="muted">${t.createdAt?new Date(t.createdAt).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}):''}</small></div>
 <div><b>${money(t.liquidityUsd)}</b></div><div class="hideM">${money(t.volumeH1Usd)}<br><small class="${t.priceChangeH1>=0?'pos':'neg'}">${t.priceChangeH1>=0?'+':''}${t.priceChangeH1.toFixed(1)}% 1j</small></div>
 <div class="hideM">${money(t.fdvUsd)}</div>
 <div class="score"><div class="ring" style="--v:${t.safetyScore};--c:${color(t.safetyScore)}"><span>${t.safetyScore}</span></div><span class="badge ${cls(t.safetyScore)}">${t.verdict}</span></div>
 <div class="hideM"><b>${t.momentumScore}</b><br><small class="muted">${t.buysH1} buy / ${t.sellsH1} sell</small></div></article>`).join(''):'<div class="empty">Tidak ada token yang lolos filter. Longgarkan filter — atau memang belum ada yang layak.</div>'}
-function detail(mint){const t=TOKENS.find(x=>x.mint===mint);if(!t)return;const auth=v=>v==='no'?'✅ Mati':v==='yes'?'🚨 Aktif':'❔ Belum diketahui';
-$('sheet').innerHTML=`<button class="btn close" onclick="closeD()">✕</button><div class="token">${t.image?`<img src="${esc(t.image)}">`:`<div class="avatar">${esc(t.symbol[0])}</div>`}<div><h2>${esc(t.name)} <span class="muted">$${esc(t.symbol)}</span></h2><small>${esc(t.dex)} • umur ${age(t.ageMin)}</small></div></div>
+let curMint=null,curTf='1m',marketTimer=null,walletPk=null,swapSide='buy',lastOrder=null;
+const SOL_MINT='So11111111111111111111111111111111111111112';
+const fmtPrice=v=>v==null||!isFinite(v)?'—':'$'+(v>=1?v.toFixed(4):v>=0.01?v.toFixed(6):v.toPrecision(4));
+const fmtAmt=v=>v==null||!isFinite(v)?'—':Intl.NumberFormat('en',{notation:'compact',maximumFractionDigits:3}).format(v);
+const ago=iso=>{const s=Math.max(0,(Date.now()-new Date(iso))/1000);return s<60?Math.floor(s)+' dtk lalu':s<3600?Math.floor(s/60)+' mnt lalu':Math.floor(s/3600)+' jam lalu'};
+function detail(mint){const t=TOKENS.find(x=>x.mint===mint);if(!t)return;curMint=mint;swapSide='buy';lastOrder=null;const auth=v=>v==='no'?'✅ Mati':v==='yes'?'🚨 Aktif':'❔ Belum diketahui';
+$('sheet').innerHTML=`<button class="btn close" onclick="closeD()">✕</button><div class="token tokenHead">${tokenLogo(t,true)}<div><h2>${esc(t.name)} <span class="muted">$${esc(t.symbol)}</span></h2><small>${esc(t.dex)} • umur ${age(t.ageMin)} • pool ${t.pool.slice(0,6)}…${t.pool.slice(-6)}</small></div></div>
 <p><span class="badge ${cls(t.safetyScore)}">${t.verdict} • Skor aman ${t.safetyScore}/100</span> <span class="badge mid">Momentum ${t.momentumScore}/100</span></p>
-<div class="kv"><div><small>Likuiditas</small><b>${money(t.liquidityUsd)}</b></div><div><small>FDV</small><b>${money(t.fdvUsd)}</b></div><div><small>Volume 1 jam</small><b>${money(t.volumeH1Usd)}</b></div><div><small>Buy / Sell 1 jam</small><b>${t.buysH1} / ${t.sellsH1}</b></div><div><small>Mint authority</small><b>${auth(t.mintAuthority)}</b></div><div><small>Freeze authority</small><b>${auth(t.freezeAuthority)}</b></div><div><small>Holder</small><b>${t.holders??'Belum tersedia'}</b></div><div><small>Dev holding</small><b>${t.devHoldingPct==null?'—':Number(t.devHoldingPct).toFixed(2)+'%'}</b></div><div><small>Graduation</small><b>${t.graduated?'Sudah graduated':t.graduationPct==null?'—':Math.round(t.graduationPct)+'%'}</b></div><div><small>GT Score</small><b>${t.gtScore??'Belum tersedia'}</b></div><div><small>LP terkunci (RugCheck)</small><b>${t.lpLockedPct==null?(t.lpChecked?'Data kosong':'Belum dicek — audit di Cek Dulu'):Number(t.lpLockedPct).toFixed(1)+'%'}</b></div><div><small>Metadata</small><b>${t.metadataMutable===true?'⚠️ Bisa diubah':'Belum dicek / tidak ada flag'}</b></div></div>
+<section class="mkt"><div class="mktHead"><h3>📈 Chart harga</h3><div class="tfScroll" role="group" aria-label="Timeframe chart, geser untuk pilihan lain">${TFS.map(([tf,label,title])=>`<button class="tfBtn ${tf===curTf?'active':''}" data-tf="${tf}" title="${title}" aria-label="${title}" onclick="setTf('${tf}')">${label}</button>`).join('')}</div></div>
+<div class="priceBig" id="priceBig">${fmtPrice(t.priceUsd)} <small class="${t.priceChangeH1>=0?'pos':'neg'}" style="font-size:14px">${t.priceChangeH1>=0?'+':''}${t.priceChangeH1.toFixed(1)}% (1j)</small></div>
+<canvas id="chart" width="640" height="260" aria-label="Chart candlestick harga token"></canvas>
+<div class="chartMeta" id="chartMeta">Memuat candle dari CoinGecko Onchain…</div></section>
+<section class="mkt"><h3 style="margin:0 0 4px">📊 Statistik pool</h3>
+<div class="kv" style="margin:8px 0 0"><div><small>Likuiditas</small><b>${money(t.liquidityUsd)}</b></div><div><small>FDV / Market cap</small><b>${money(t.fdvUsd)}${t.marketCapUsd?' / '+money(t.marketCapUsd):''}</b></div><div><small>Volume 1 jam</small><b>${money(t.volumeH1Usd)}</b></div><div><small>Volume 5 menit</small><b>${money(t.volumeM5Usd)}</b></div><div><small>Buy / Sell 1 jam</small><b><span class="pos">${t.buysH1} buy</span> / <span class="neg">${t.sellsH1} sell</span></b></div><div><small>Buyer / Seller 1 jam</small><b>${t.buyersH1} / ${t.sellersH1}</b></div><div><small>Holder</small><b>${t.holders??'Belum tersedia'}</b></div><div><small>Dev holding</small><b>${t.devHoldingPct==null?'—':Number(t.devHoldingPct).toFixed(2)+'%'}</b></div><div><small>Mint authority</small><b>${auth(t.mintAuthority)}</b></div><div><small>Freeze authority</small><b>${auth(t.freezeAuthority)}</b></div><div><small>LP terkunci (RugCheck)</small><b>${t.lpLockedPct==null?(t.lpChecked?'Data kosong':'Belum dicek — audit di Cek Dulu'):Number(t.lpLockedPct).toFixed(1)+'%'}</b></div><div><small>Metadata / GT Score</small><b>${t.metadataMutable===true?'⚠️ Bisa diubah':'Tidak ada flag'} / ${t.gtScore??'—'}</b></div><div><small>Graduation</small><b>${t.graduated?'Sudah graduated':t.graduationPct==null?'—':Math.round(t.graduationPct)+'%'}</b></div><div><small>Umur pool</small><b>${age(t.ageMin)}</b></div></div></section>
+<section class="mkt" id="swapPanel"><h3 style="margin:0">🔁 Beli / Jual via Jupiter</h3>
+<p class="feeNote">⚠️ Risiko dulu: token baru bisa rug kapan pun. <a target="_blank" href="${CEK_DULU}/?q=${t.mint}"><b>Cek Dulu — audit penuh ↗</b></a> sebelum swap. Radar tidak pernah meminta seed phrase dan tidak menandatangani atas namamu — kamu sign sendiri di Phantom.</p>
+<div class="swapTabs"><button class="swapTab buy active" id="tabBuy" onclick="setSide('buy')">🟢 Beli</button><button class="swapTab sell" id="tabSell" onclick="setSide('sell')">🔴 Jual</button></div>
+<div id="walletArea">${walletPk?`<p class="muted" style="margin:4px 0">Wallet terhubung: <span class="mint">${walletPk.slice(0,6)}…${walletPk.slice(-6)}</span></p>`:'<button class="walletBtn" onclick="connectWallet()">👻 Connect Phantom</button>'}</div>
+<label class="muted" id="amtLabel" style="display:block;margin:12px 0 6px;font-size:13px">Jumlah beli (SOL)</label>
+<div class="swapRow"><input id="swapAmt" inputmode="decimal" placeholder="0.1" value="0.1"><button class="btn" onclick="getQuote()">Cek harga</button></div>
+<div class="quick" id="quickAmts">${[0.1,0.5,1].map(a=>`<button onclick="document.getElementById('swapAmt').value=${a};getQuote()">${a} SOL</button>`).join('')}</div>
+<div id="quoteArea"><p class="muted" style="font-size:13px">Fee transparan: swap lewat Radar kena fee referral <b>0,50% (50 bps)</b> untuk pengembang Radar (Jupiter mengambil 20% dari fee itu), di luar fee standar Jupiter &amp; network. Angka pasti tampil di quote sebelum kamu sign.</p></div>
+<button class="swapBtn" id="swapBtn" onclick="doSwap()" disabled>Ambil quote dulu</button>
+<p class="muted" style="font-size:12px">Atau buka di Jupiter: <a target="_blank" rel="noopener" href="https://jup.ag/swap?inputMint=${SOL_MINT}&outputMint=${t.mint}">Beli ↗</a> • <a target="_blank" rel="noopener" href="https://jup.ag/swap?inputMint=${t.mint}&outputMint=${SOL_MINT}">Jual ↗</a> (tanpa fee Radar)</p></section>
+<section class="mkt"><div class="mktHead"><h3>🧾 Transaksi terbaru</h3><button class="tfBtn" onclick="loadMarket()">↻</button></div>
+<div id="txArea"><p class="muted">Memuat transaksi buy/sell…</p></div></section>
 <h3>Yang bagus</h3><p>${t.good.length?t.good.map(x=>'✅ '+esc(x)).join('<br>'):'Belum ada sinyal kuat.'}</p><h3>Risiko / belum jelas</h3><p>${t.flags.length?t.flags.map(x=>'⚠️ '+esc(x)).join('<br>'):'Tidak ada flag besar dari data yang tersedia.'}</p>
 ${communitySection(t)}
 <p class="muted">Mint<br><span class="mint">${t.mint}</span></p>
 <div class="links"><a target="_blank" style="background:#14532d;border-color:#22c55e;color:#dcfce7;font-weight:800" href="${CEK_DULU}/?q=${t.mint}">🛡️ Cek Dulu — audit penuh ↗</a><button class="btn" onclick="shareToken('${t.mint}')">📋 Bagikan peringatan</button><button class="btn" onclick="copyMint('${t.mint}')">Salin mint</button><button class="btn" onclick="toggleFav('${t.mint}')">${favs.has(t.mint)?'★ Di watchlist':'☆ Watchlist'}</button><a target="_blank" href="https://dexscreener.com/solana/${t.pool}">DexScreener ↗</a><a target="_blank" href="https://www.geckoterminal.com/solana/pools/${t.pool}">GeckoTerminal ↗</a><a target="_blank" href="https://rugcheck.xyz/tokens/${t.mint}">RugCheck ↗</a><a target="_blank" href="https://solscan.io/token/${t.mint}">Solscan ↗</a>${t.mint.endsWith('pump')?`<a target="_blank" href="https://pump.fun/coin/${t.mint}">pump.fun ↗</a>`:''}</div>
 <p class="warn" style="max-width:none">Checklist sebelum masuk: likuiditas cukup untuk keluar, mint/freeze mati, holder tidak terkonsentrasi, sosial asli, dan ukuran posisi siap hilang 100%.</p>`;
-$('drawer').classList.add('open')}
-function closeD(){$('drawer').classList.remove('open')}
+$('drawer').classList.add('open');$('sheet').scrollTop=0;
+loadMarket();
+clearInterval(marketTimer);marketTimer=setInterval(()=>{if(curMint===mint&&$('drawer').classList.contains('open'))loadMarket(true)},30000)}
+function setTf(tf){curTf=tf;document.querySelectorAll('.tfBtn[data-tf]').forEach(b=>{b.classList.toggle('active',b.dataset.tf===tf);if(b.dataset.tf===tf)b.scrollIntoView({block:'nearest',inline:'center'})});loadMarket()}
+async function loadMarket(silent=false){const t=TOKENS.find(x=>x.mint===curMint);if(!t)return;
+ try{const r=await fetch(`/api/market?pool=${t.pool}&mint=${t.mint}&tf=${curTf}`);const d=await r.json();if(!r.ok)throw Error(d.error||r.status);
+  if(curMint!==t.mint)return;drawChart(d,t);renderTrades(d,t)}
+ catch(e){if(!silent){const m=$('chartMeta');if(m)m.textContent='Chart/transaksi gagal dimuat: '+e.message;const x=$('txArea');if(x)x.innerHTML='<p class="muted">Transaksi tidak tersedia saat ini.</p>'}}}
+function drawChart(d,t){const cv=$('chart');if(!cv)return;const dpr=window.devicePixelRatio||1;
+ const W=cv.clientWidth||640,H=260;cv.width=W*dpr;cv.height=H*dpr;const ctx=cv.getContext('2d');ctx.scale(dpr,dpr);
+ const meta=$('chartMeta');let candles=d.candles||[];
+ if(candles.length>=2){
+  const padR=64,padT=10,volH=34,plotW=W-padR-8,plotH=H-padT-volH-18;
+  let hi=Math.max(...candles.map(c=>c.h)),lo=Math.min(...candles.map(c=>c.l));
+  if(hi===lo){hi*=1.01;lo*=0.99}const span=hi-lo;hi+=span*0.06;lo-=span*0.06;
+  const y=v=>padT+(hi-v)/(hi-lo)*plotH,step=plotW/candles.length,bw=Math.max(1.5,step*0.62);
+  ctx.strokeStyle='#16263a';ctx.fillStyle='#7f93aa';ctx.font='10px system-ui';
+  for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4,yy=y(v);ctx.beginPath();ctx.moveTo(0,yy);ctx.lineTo(plotW,yy);ctx.stroke();ctx.fillText(v>=1?v.toFixed(3):v>=0.01?v.toFixed(5):v.toPrecision(3),plotW+5,yy+3)}
+  const vmax=Math.max(...candles.map(c=>c.v),1e-9);
+  candles.forEach((c,i)=>{const x=4+i*step+step/2,up=c.c>=c.o,col=up?'#22c55e':'#ef4444';
+   ctx.strokeStyle=col;ctx.fillStyle=col;
+   ctx.beginPath();ctx.moveTo(x,y(c.h));ctx.lineTo(x,y(c.l));ctx.stroke();
+   const yo=y(c.o),yc=y(c.c);ctx.fillRect(x-bw/2,Math.min(yo,yc),bw,Math.max(1,Math.abs(yc-yo)));
+   ctx.globalAlpha=0.45;ctx.fillRect(x-bw/2,H-14-(c.v/vmax)*volH,bw,(c.v/vmax)*volH);ctx.globalAlpha=1});
+  const last=candles[candles.length-1],first=candles[0],chg=(last.c/first.o-1)*100;
+  ctx.strokeStyle='#38bdf8';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(0,y(last.c));ctx.lineTo(plotW,y(last.c));ctx.stroke();ctx.setLineDash([]);
+  $('priceBig').innerHTML=`${fmtPrice(last.c)} <small class="${chg>=0?'pos':'neg'}" style="font-size:14px">${chg>=0?'+':''}${chg.toFixed(1)}% (${tfLabel(curTf)})</small>`;
+  const fmtT=t=>new Date(t).toLocaleString('id-ID',/hari|bulan|tahun/.test(curTf)?{day:'numeric',month:'short',year:'numeric'}:{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+  if(meta)meta.innerHTML=`<span>High <b>${fmtPrice(Math.max(...candles.map(c=>c.h)))}</b></span><span>Low <b>${fmtPrice(Math.min(...candles.map(c=>c.l)))}</b></span><span>${candles.length} candle • ${fmtT(first.t)} – ${fmtT(last.t)}</span><span>${esc(d.source)}</span>${(d.notes||[]).map(n=>`<span>⚠ ${esc(n)}</span>`).join('')}`;
+ }else{
+  /* Fallback sparkline dari harga transaksi terakhir. */
+  const pts=(d.trades||[]).filter(x=>x.priceUsd).map(x=>x.priceUsd).reverse();
+  ctx.strokeStyle='#16263a';ctx.strokeRect(0.5,0.5,W-1,H-1);
+  if(pts.length>=2){const hi=Math.max(...pts),lo=Math.min(...pts),span=(hi-lo)||hi*0.01||1;
+   ctx.strokeStyle='#38bdf8';ctx.lineWidth=2;ctx.beginPath();
+   pts.forEach((v,i)=>{const x=8+i/(pts.length-1)*(W-16),yy=16+(hi-v)/span*(H-40);i?ctx.lineTo(x,yy):ctx.moveTo(x,yy)});ctx.stroke();
+   $('priceBig').innerHTML=`${fmtPrice(pts[pts.length-1])} <small class="muted" style="font-size:14px">(${tfLabel(curTf)}, sparkline)</small>`;
+   if(meta)meta.innerHTML=`<span>Sparkline dari ${pts.length} transaksi terakhir (candle belum tersedia)</span><span>${esc(d.source)}</span>${(d.notes||[]).map(n=>`<span>⚠ ${esc(n)}</span>`).join('')}`;
+  }else{ctx.fillStyle='#8fa3ba';ctx.font='13px system-ui';ctx.fillText('Chart belum tersedia untuk pool sangat baru ini.',14,30);
+   $('priceBig').innerHTML=`${fmtPrice(t.priceUsd)} <small class="muted" style="font-size:14px">(${tfLabel(curTf)}, data belum cukup)</small>`;
+   if(meta)meta.innerHTML=`<span>${esc(d.source)}</span>${(d.notes||[]).map(n=>`<span>⚠ ${esc(n)}</span>`).join('')}`}}
+}
+function renderTrades(d,t){const el=$('txArea');if(!el)return;const rows=d.trades||[];
+ if(!rows.length){el.innerHTML='<p class="muted">Belum ada transaksi tercatat (300 terakhir / 24 jam).</p>'+(d.notes||[]).map(n=>`<p class="muted">⚠ ${esc(n)}</p>`).join('');return}
+ const buys=rows.filter(r=>r.kind==='buy'),sells=rows.filter(r=>r.kind==='sell');
+ const buyUsd=buys.reduce((s,r)=>s+(r.usd||0),0),sellUsd=sells.reduce((s,r)=>s+(r.usd||0),0),tot=buyUsd+sellUsd||1;
+ el.innerHTML=`<div class="bsBar"><i style="width:${(buyUsd/tot*100).toFixed(1)}%"></i></div>
+ <small class="muted"><span class="pos">${buys.length} buy • ${money(buyUsd)}</span> vs <span class="neg">${sells.length} sell • ${money(sellUsd)}</span> (dari ${rows.length} tx terakhir)</small>
+ <table class="txTable"><tr><th>Waktu</th><th>Tipe</th><th>USD</th><th>$${esc(t.symbol)}</th><th>Wallet</th></tr>
+ ${rows.slice(0,20).map(r=>`<tr><td>${ago(r.at)}</td><td class="${r.kind==='buy'?'txBuy':'txSell'}">${r.kind==='buy'?'🟢 BUY':'🔴 SELL'}</td><td>${money(r.usd)}</td><td>${fmtAmt(r.tokenAmount)}</td><td>${r.wallet?`<a target="_blank" rel="noopener" href="https://solscan.io/account/${r.wallet}">${r.wallet.slice(0,4)}…${r.wallet.slice(-4)}</a>`:''} ${r.tx?`<a target="_blank" rel="noopener" href="https://solscan.io/tx/${r.tx}" title="Lihat transaksi">↗</a>`:''}</td></tr>`).join('')}</table>
+ <small class="muted">Sumber: ${esc(d.source)} • diambil ${new Date(d.fetchedAt).toLocaleTimeString('id-ID')} • refresh otomatis 30 dtk</small>`}
+function setSide(side){swapSide=side;lastOrder=null;
+ $('tabBuy').classList.toggle('active',side==='buy');$('tabSell').classList.toggle('active',side==='sell');
+ const t=TOKENS.find(x=>x.mint===curMint);
+ $('amtLabel').textContent=side==='buy'?'Jumlah beli (SOL)':`Jumlah jual ($${t?t.symbol:'token'})`;
+ $('quickAmts').innerHTML=side==='buy'?[0.1,0.5,1].map(a=>`<button onclick="document.getElementById('swapAmt').value=${a};getQuote()">${a} SOL</button>`).join(''):'';
+ const b=$('swapBtn');b.disabled=true;b.textContent='Ambil quote dulu';b.classList.toggle('sell',side==='sell')}
+function phantom(){return window.phantom?.solana||(window.solana?.isPhantom?window.solana:null)}
+async function connectWallet(){const p=phantom();
+ if(!p){alert('Phantom tidak terdeteksi. Buka Radar di browser Phantom, atau install Phantom dulu. Radar tidak pernah meminta seed phrase.');return}
+ try{const r=await p.connect();walletPk=r.publicKey.toString();
+  $('walletArea').innerHTML=`<p class="muted" style="margin:4px 0">Wallet terhubung: <span class="mint">${walletPk.slice(0,6)}…${walletPk.slice(-6)}</span></p>`;
+  if(lastOrder)getQuote()}catch(e){alert('Connect dibatalkan: '+(e.message||e))}}
+const feeMintName=m=>m===SOL_MINT?'SOL':m==='EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v'?'USDC':m==='Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB'?'USDT':(m?m.slice(0,4)+'…'+m.slice(-4):'—');
+async function getQuote(){const t=TOKENS.find(x=>x.mint===curMint);if(!t)return;
+ const amt=$('swapAmt').value.trim(),qa=$('quoteArea'),btn=$('swapBtn');
+ qa.innerHTML='<p class="muted">Mengambil quote Jupiter…</p>';btn.disabled=true;
+ try{const r=await fetch('/api/swap',{method:'POST',headers:{'content-type':'application/json'},
+   body:JSON.stringify({action:'order',side:swapSide,mint:t.mint,amountUi:amt,taker:walletPk||undefined})});
+  const d=await r.json();if(!r.ok)throw Error(d.error||r.status);lastOrder=d;
+  const out=Number(d.outAmount)/10**d.outDecimals,min=Number(d.otherAmountThreshold||d.outAmount)/10**d.outDecimals;
+  const outSym=swapSide==='buy'?'$'+t.symbol:'SOL',inSym=swapSide==='buy'?'SOL':'$'+t.symbol;
+  qa.innerHTML=`<div class="quoteBox">Kamu bayar <b>${esc(amt)} ${inSym}</b> → terima ±<b>${fmtAmt(out)} ${outSym}</b><br>
+  <small class="muted">Minimal diterima ${fmtAmt(min)} ${outSym} • slippage ${d.slippageBps??'—'} bps • price impact ${d.priceImpactPct!=null?(Number(d.priceImpactPct)*100).toFixed(2)+'%':'—'}${d.router?' • router '+esc(d.router):''}</small><br>
+  <span class="feeNote">Fee total pada quote: <b>${d.feeBps??'—'} bps (${d.feeBps!=null?(d.feeBps/100).toFixed(2):'—'}%)</b> diambil dalam ${feeMintName(d.feeMint)}.${d.referralApplied?' Termasuk fee referral Radar 0,50% (Jupiter mengambil 20% darinya).':''}</span>
+  ${d.referralNote?`<br><small class="muted">${esc(d.referralNote)}</small>`:''}
+  ${walletPk?'':'<br><small class="muted">Quote saja — connect Phantom untuk swap.</small>'}</div>`;
+  btn.disabled=!walletPk||!d.transaction;
+  btn.textContent=walletPk?(swapSide==='buy'?'🟢 Beli sekarang — sign di Phantom':'🔴 Jual sekarang — sign di Phantom'):'Connect Phantom dulu untuk swap';
+ }catch(e){qa.innerHTML=`<p class="neg">Quote gagal: ${esc(e.message)}</p><p class="muted" style="font-size:13px">Token sangat baru kadang belum ada rute Jupiter. Coba lagi sebentar, atau pakai link Jupiter di bawah.</p>`}}
+let web3Loading=null;
+function loadWeb3(){if(window.solanaWeb3)return Promise.resolve();
+ if(!web3Loading)web3Loading=new Promise((res,rej)=>{const s=document.createElement('script');
+  s.src='https://unpkg.com/@solana/web3.js@1.98.4/lib/index.iife.min.js';
+  s.integrity='sha384-I45YF+S0YGWIolUyTksLk9TNtTqaDgZg8e6T1OoBoJvvFmphqYNIPZw3Kl0TkZNN';s.crossOrigin='anonymous';
+  s.onload=res;s.onerror=()=>rej(Error('Gagal memuat library Solana'));document.head.appendChild(s)});
+ return web3Loading}
+async function doSwap(){const t=TOKENS.find(x=>x.mint===curMint);if(!t||!lastOrder)return;
+ if(t.safetyScore<50&&!confirm(`⚠️ Skor aman ${t.safetyScore}/100 (${t.verdict}). Token ini risiko tinggi.\n\nSudah cek di Cek Dulu dan siap hilang 100%?`))return;
+ const btn=$('swapBtn');btn.disabled=true;btn.textContent='Menyiapkan transaksi…';
+ try{
+  /* Quote segar dengan taker, supaya transaksi tidak basi. */
+  await getQuote();if(!lastOrder?.transaction)throw Error('Quote tidak menghasilkan transaksi');
+  await loadWeb3();
+  const tx=solanaWeb3.VersionedTransaction.deserialize(Uint8Array.from(atob(lastOrder.transaction),c=>c.charCodeAt(0)));
+  btn.textContent='Tunggu tanda tangan Phantom…';
+  const signed=await phantom().signTransaction(tx);
+  const signedB64=btoa(String.fromCharCode(...signed.serialize()));
+  btn.textContent='Mengirim via Jupiter…';
+  const r=await fetch('/api/swap',{method:'POST',headers:{'content-type':'application/json'},
+   body:JSON.stringify({action:'execute',signedTransaction:signedB64,requestId:lastOrder.requestId})});
+  const d=await r.json();if(!r.ok)throw Error(d.error||r.status);
+  $('quoteArea').innerHTML=`<div class="quoteBox">${d.status==='Success'?'✅ Swap berhasil!':'Status: '+esc(d.status||'tidak diketahui')}${d.signature?`<br><a target="_blank" rel="noopener" href="https://solscan.io/tx/${d.signature}">Lihat transaksi di Solscan ↗</a>`:''}${d.error?`<br><span class="neg">${esc(d.error)}</span>`:''}</div>`;
+  btn.textContent='Selesai — ambil quote baru untuk swap lagi';loadMarket(true);
+ }catch(e){$('quoteArea').innerHTML=`<p class="neg">Swap gagal/dibatalkan: ${esc(e.message||e)}</p>`;
+  btn.disabled=false;btn.textContent='Coba lagi'}}
+function closeD(){$('drawer').classList.remove('open');curMint=null;clearInterval(marketTimer)}
 function copyMint(m){navigator.clipboard.writeText(m);alert('Mint tersalin')}
 async function shareToken(mint){const t=TOKENS.find(x=>x.mint===mint);if(!t)return;
  const text='⚠️ Radar Launch: '+t.name+' ($'+t.symbol+') — '+t.verdict+', skor aman '+t.safetyScore+'/100, likuiditas '+money(t.liquidityUsd)+', umur '+age(t.ageMin)+(t.flags.length?'\nRisiko: '+t.flags.slice(0,3).join('; '):'')+'\nAudit penuh: '+CEK_DULU+'/?q='+t.mint+'\nBukan sinyal beli.';
