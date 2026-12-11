@@ -10,7 +10,7 @@ module.exports = async (req, res) => {
   try {
     const q = req.query || {};
     const d = await poolMarket(q.pool, q.mint, q.tf || '1m');
-    res.setHeader('cache-control', 'public, max-age=10, s-maxage=20, stale-while-revalidate=60');
+    res.setHeader('cache-control', 'public, max-age=10, s-maxage=20, stale-while-revalidate=60, stale-if-error=600');
     res.status(200).json(d);
   } catch (e) {
     res.status(400).json({ error: String((e && e.message) || e) });
