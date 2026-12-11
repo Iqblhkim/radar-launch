@@ -7,6 +7,7 @@ Web radar pool/token Solana yang baru launching untuk menemukan kandidat lebih a
 - Skor Aman 0–100 + Momentum 0–100 + verdict LAYAK PANTAU / WASPADA / RISIKO TINGGI.
 - Filter: pencarian, likuiditas, umur, volume 1j, mint+freeze mati, sosial, graduated, sembunyikan risiko tinggi; preset + watchlist lokal.
 - Detail token: likuiditas, FDV, volume, buy/sell, mint/freeze authority, holder, dev holding, graduation %, GT Score, **LP terkunci (RugCheck, 12 kandidat teratas)**, metadata mutable, flag risiko, link DexScreener/GeckoTerminal/RugCheck/Solscan/pump.fun, salin mint.
+- **Akses komunitas:** ikon X, Discord, Telegram, dan website di list + tombol lengkap di detail, digabung dari metadata DexScreener dan CoinGecko/GeckoTerminal. URL divalidasi anti-phishing (HTTPS, host sosial resmi persis, tanpa kredensial/IP/localhost/shortener, query tracking dibuang), tetapi selalu ditandai **belum terverifikasi** karena metadata token bisa dipalsukan.
 - **Loop ke Cek Dulu:** tombol "🛡️ Cek Dulu — audit penuh" (deep link `cek-dulu-two.vercel.app/?q=<mint>`) + "Bagikan peringatan" (teks siap tempel ke grup berisi verdict, risiko, dan link audit).
 - Tanpa auto-trade, tanpa janji profit, tanpa connect wallet.
 
@@ -33,3 +34,4 @@ Opsional: `COINGECKO_API_KEY=... npm start`
 - Holder token sangat baru sering belum tersedia dari sumber gratis.
 - LP lock hanya untuk 12 kandidat teratas per refresh (hemat API publik); token lain ditandai "belum dicek" dan diarahkan ke audit Cek Dulu. Konsentrasi top-10 belum termasuk.
 - Skor bukan jaminan aman; token baru tetap bisa rug.
+- Link komunitas bukan bukti resmi: validasi hanya memeriksa bentuk/host URL, bukan kepemilikan akun atau domain. Jangan connect wallet atau menandatangani transaksi dari link tersebut.
