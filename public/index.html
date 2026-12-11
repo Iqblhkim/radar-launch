@@ -57,6 +57,7 @@ a{color:#7dd3fc;text-decoration:none}button,input,select{font:inherit}
 .quoteBox{background:#070d16;border:1px solid #1e3047;border-radius:12px;padding:12px;margin-top:10px;font-size:14px;line-height:1.65}
 .feeNote{color:#fcd34d;font-size:13px;line-height:1.55}
 .walletBtn{width:100%;border:1px solid #7c5cff;background:#1b1440;color:#ddd6fe;border-radius:12px;padding:12px;font-weight:800;cursor:pointer}
+.walletList{display:grid;gap:8px;margin-top:8px}.walletChoice{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid #2a3b52;background:#101b2a;color:#e8eef7;border-radius:12px;padding:11px 12px;font-weight:800;cursor:pointer}.walletChoice:hover{border-color:#22c55e}.walletChoice img{width:26px;height:26px;border-radius:7px;object-fit:cover}.walletHelp{background:#0e1929;border:1px solid #1e3047;border-radius:12px;padding:12px;margin-top:8px;font-size:13px;line-height:1.6;color:#b8c7da}
 .drawer{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:40;display:none}.drawer.open{display:block}.sheet{position:absolute;right:0;top:0;height:100%;width:min(520px,94vw);background:#0a1220;border-left:1px solid #26374d;padding:22px;overflow:auto}
 .sheet h2{margin:4px 0}.kv{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}.kv div{background:#0e1929;border:1px solid #1e3047;border-radius:13px;padding:12px}.kv small{color:#8fa3ba;display:block}.links{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.links a{border:1px solid #2a3b52;padding:9px 12px;border-radius:999px;background:#101b2a}
 .close{float:right}.empty{text-align:center;color:#8fa3ba;padding:50px}
@@ -86,6 +87,7 @@ a{color:#7dd3fc;text-decoration:none}button,input,select{font:inherit}
 <p class="foot" id="source"></p>
 </main>
 <div class="drawer" id="drawer"><div class="sheet" id="sheet"></div></div>
+<script src="/wallet.js"></script>
 <script>
 let TOKENS=[],preset='all',favs=new Set(JSON.parse(localStorage.getItem('radar-favs')||'[]'));
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -137,7 +139,8 @@ function render(){const a=filtered();$('list').innerHTML=a.length?a.map(t=>`<art
 <div class="hideM">${money(t.fdvUsd)}</div>
 <div class="score"><div class="ring" style="--v:${t.safetyScore};--c:${color(t.safetyScore)}"><span>${t.safetyScore}</span></div><span class="badge ${cls(t.safetyScore)}">${t.verdict}</span></div>
 <div class="hideM"><b>${t.momentumScore}</b><br><small class="muted">${t.buysH1} buy / ${t.sellsH1} sell</small></div></article>`).join(''):'<div class="empty">Tidak ada token yang lolos filter. Longgarkan filter — atau memang belum ada yang layak.</div>'}
-let curMint=null,curTf='1m',marketTimer=null,walletPk=null,swapSide='buy',lastOrder=null;
+let curMint=null,curTf='1m',marketTimer=null,walletPk=null,walletAdapter=null,walletChoices=[],swapSide='buy',lastOrder=null;
+const standardWallets=window.RadarWallet?RadarWallet.createStandardRegistry(window):{get:()=>[]};
 const SOL_MINT='So11111111111111111111111111111111111111112';
 const fmtPrice=v=>v==null||!isFinite(v)?'—':'$'+(v>=1?v.toFixed(4):v>=0.01?v.toFixed(6):v.toPrecision(4));
 const fmtAmt=v=>v==null||!isFinite(v)?'—':Intl.NumberFormat('en',{notation:'compact',maximumFractionDigits:3}).format(v);
@@ -152,9 +155,9 @@ $('sheet').innerHTML=`<button class="btn close" onclick="closeD()">✕</button><
 <section class="mkt"><h3 style="margin:0 0 4px">📊 Statistik pool</h3>
 <div class="kv" style="margin:8px 0 0"><div><small>Likuiditas</small><b>${money(t.liquidityUsd)}</b></div><div><small>FDV / Market cap</small><b>${money(t.fdvUsd)}${t.marketCapUsd?' / '+money(t.marketCapUsd):''}</b></div><div><small>Volume 1 jam</small><b>${money(t.volumeH1Usd)}</b></div><div><small>Volume 5 menit</small><b>${money(t.volumeM5Usd)}</b></div><div><small>Buy / Sell 1 jam</small><b><span class="pos">${t.buysH1} buy</span> / <span class="neg">${t.sellsH1} sell</span></b></div><div><small>Buyer / Seller 1 jam</small><b>${t.buyersH1} / ${t.sellersH1}</b></div><div><small>Holder</small><b>${t.holders??'Belum tersedia'}</b></div><div><small>Dev holding</small><b>${t.devHoldingPct==null?'—':Number(t.devHoldingPct).toFixed(2)+'%'}</b></div><div><small>Mint authority</small><b>${auth(t.mintAuthority)}</b></div><div><small>Freeze authority</small><b>${auth(t.freezeAuthority)}</b></div><div><small>LP terkunci (RugCheck)</small><b>${t.lpLockedPct==null?(t.lpChecked?'Data kosong':'Belum dicek — audit di Cek Dulu'):Number(t.lpLockedPct).toFixed(1)+'%'}</b></div><div><small>Metadata / GT Score</small><b>${t.metadataMutable===true?'⚠️ Bisa diubah':'Tidak ada flag'} / ${t.gtScore??'—'}</b></div><div><small>Graduation</small><b>${t.graduated?'Sudah graduated':t.graduationPct==null?'—':Math.round(t.graduationPct)+'%'}</b></div><div><small>Umur pool</small><b>${age(t.ageMin)}</b></div></div></section>
 <section class="mkt" id="swapPanel"><h3 style="margin:0">🔁 Beli / Jual via Jupiter</h3>
-<p class="feeNote">⚠️ Risiko dulu: token baru bisa rug kapan pun. <a target="_blank" href="${CEK_DULU}/?q=${t.mint}"><b>Cek Dulu — audit penuh ↗</b></a> sebelum swap. Radar tidak pernah meminta seed phrase dan tidak menandatangani atas namamu — kamu sign sendiri di Phantom.</p>
+<p class="feeNote">⚠️ Risiko dulu: token baru bisa rug kapan pun. <a target="_blank" href="${CEK_DULU}/?q=${t.mint}"><b>Cek Dulu — audit penuh ↗</b></a> sebelum swap. Radar tidak pernah meminta seed phrase dan tidak menandatangani atas namamu — kamu sign sendiri di wallet pilihanmu (Phantom, Bitget, Solflare, Backpack, atau wallet Solana lain).</p>
 <div class="swapTabs"><button class="swapTab buy active" id="tabBuy" onclick="setSide('buy')">🟢 Beli</button><button class="swapTab sell" id="tabSell" onclick="setSide('sell')">🔴 Jual</button></div>
-<div id="walletArea">${walletPk?`<p class="muted" style="margin:4px 0">Wallet terhubung: <span class="mint">${walletPk.slice(0,6)}…${walletPk.slice(-6)}</span></p>`:'<button class="walletBtn" onclick="connectWallet()">👻 Connect Phantom</button>'}</div>
+<div id="walletArea">${walletAreaHtml()}</div>
 <label class="muted" id="amtLabel" style="display:block;margin:12px 0 6px;font-size:13px">Jumlah beli (SOL)</label>
 <div class="swapRow"><input id="swapAmt" inputmode="decimal" placeholder="0.1" value="0.1"><button class="btn" onclick="getQuote()">Cek harga</button></div>
 <div class="quick" id="quickAmts">${[0.1,0.5,1].map(a=>`<button onclick="document.getElementById('swapAmt').value=${a};getQuote()">${a} SOL</button>`).join('')}</div>
@@ -225,12 +228,47 @@ function setSide(side){swapSide=side;lastOrder=null;
  $('amtLabel').textContent=side==='buy'?'Jumlah beli (SOL)':`Jumlah jual ($${t?t.symbol:'token'})`;
  $('quickAmts').innerHTML=side==='buy'?[0.1,0.5,1].map(a=>`<button onclick="document.getElementById('swapAmt').value=${a};getQuote()">${a} SOL</button>`).join(''):'';
  const b=$('swapBtn');b.disabled=true;b.textContent='Ambil quote dulu';b.classList.toggle('sell',side==='sell')}
-function phantom(){return window.phantom?.solana||(window.solana?.isPhantom?window.solana:null)}
-async function connectWallet(){const p=phantom();
- if(!p){alert('Phantom tidak terdeteksi. Buka Radar di browser Phantom, atau install Phantom dulu. Radar tidak pernah meminta seed phrase.');return}
- try{const r=await p.connect();walletPk=r.publicKey.toString();
-  $('walletArea').innerHTML=`<p class="muted" style="margin:4px 0">Wallet terhubung: <span class="mint">${walletPk.slice(0,6)}…${walletPk.slice(-6)}</span></p>`;
-  if(lastOrder)getQuote()}catch(e){alert('Connect dibatalkan: '+(e.message||e))}}
+function walletAreaHtml(){
+ if(walletPk&&walletAdapter)return `<p class="muted" style="margin:4px 0">${esc(walletAdapter.name)} terhubung: <span class="mint">${walletPk.slice(0,6)}…${walletPk.slice(-6)}</span> <button class="btn" style="padding:4px 10px" onclick="connectWallet(true)">Ganti wallet</button></p>`;
+ return '<button class="walletBtn" onclick="connectWallet()">🔗 Connect Wallet Solana</button><p class="muted" style="font-size:12px;margin:6px 0 0">Phantom • Bitget • Solflare • Backpack • OKX • Trust • wallet Solana lain</p>'}
+function setWalletArea(html){const el=$('walletArea');if(el)el.innerHTML=html}
+async function findWallets(){
+ /* Provider kadang baru di-inject sesaat setelah halaman dibuka,
+    terutama di browser DApp wallet HP. Tunggu sebentar sebelum menyerah. */
+ for(let i=0;i<8;i++){const found=RadarWallet.discover(window,standardWallets.get());
+  if(found.length||i===7)return found;
+  await new Promise(r=>setTimeout(r,200))}}
+async function connectWallet(forcePick=false){
+ if(!window.RadarWallet){setWalletArea('<div class="walletHelp">Modul wallet gagal dimuat. Refresh halaman, lalu coba lagi.</div>');return}
+ setWalletArea('<p class="muted">Mencari wallet Solana…</p>');
+ walletChoices=await findWallets();
+ if(!walletChoices.length){
+  setWalletArea(`<button class="walletBtn" onclick="connectWallet()">🔗 Connect Wallet Solana</button>
+  <div class="walletHelp"><b>Wallet belum terdeteksi di browser ini.</b><br>
+  Buka <b>radar-launch.vercel.app</b> dari browser/DApp di dalam aplikasi wallet kamu
+  (Bitget Wallet, Phantom, Solflare, Backpack, OKX, atau Trust), lalu tekan Connect lagi.
+  Di komputer, install/unlock extension wallet Solana dulu.<br>
+  Radar tidak pernah meminta seed phrase atau private key.</div>`);
+  return}
+ if(walletChoices.length===1&&!forcePick)return chooseWallet(0);
+ setWalletArea(`<p class="muted" style="margin:4px 0">Pilih wallet:</p><div class="walletList">
+  ${walletChoices.map((w,i)=>`<button class="walletChoice" onclick="chooseWallet(${i})">${w.icon?`<img src="${esc(w.icon)}" alt="" referrerpolicy="no-referrer">`:'<span aria-hidden="true">👛</span>'}<span>${esc(w.name)}</span></button>`).join('')}
+  </div>`);
+}
+async function chooseWallet(index){
+ const adapter=walletChoices[index];if(!adapter)return;
+ setWalletArea(`<p class="muted">Menghubungkan ${esc(adapter.name)}… setujui di wallet kamu.</p>`);
+ try{
+  await RadarWallet.connect(adapter);
+  walletAdapter=adapter;walletPk=adapter.publicKey;
+  setWalletArea(walletAreaHtml());
+  if(lastOrder)getQuote();
+ }catch(e){
+  walletAdapter=null;walletPk=null;
+  setWalletArea(`<button class="walletBtn" onclick="connectWallet(true)">🔗 Connect Wallet Solana</button>
+   <div class="walletHelp">Connect ${esc(adapter.name)} belum berhasil: ${esc(e.message||e)}<br>
+   Pastikan akun Solana aktif dan permintaan connect disetujui di wallet.</div>`);
+ }}
 const feeMintName=m=>m===SOL_MINT?'SOL':m==='EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v'?'USDC':m==='Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB'?'USDT':(m?m.slice(0,4)+'…'+m.slice(-4):'—');
 async function getQuote(){const t=TOKENS.find(x=>x.mint===curMint);if(!t)return;
  const amt=$('swapAmt').value.trim(),qa=$('quoteArea'),btn=$('swapBtn');
@@ -244,9 +282,9 @@ async function getQuote(){const t=TOKENS.find(x=>x.mint===curMint);if(!t)return;
   <small class="muted">Minimal diterima ${fmtAmt(min)} ${outSym} • slippage ${d.slippageBps??'—'} bps • price impact ${d.priceImpactPct!=null?(Number(d.priceImpactPct)*100).toFixed(2)+'%':'—'}${d.router?' • router '+esc(d.router):''}</small><br>
   <span class="feeNote">Fee total pada quote: <b>${d.feeBps??'—'} bps (${d.feeBps!=null?(d.feeBps/100).toFixed(2):'—'}%)</b> diambil dalam ${feeMintName(d.feeMint)}.${d.referralApplied?' Termasuk fee referral Radar 0,50% (Jupiter mengambil 20% darinya).':''}</span>
   ${d.referralNote?`<br><small class="muted">${esc(d.referralNote)}</small>`:''}
-  ${walletPk?'':'<br><small class="muted">Quote saja — connect Phantom untuk swap.</small>'}</div>`;
+  ${walletPk?'':'<br><small class="muted">Quote saja — connect wallet untuk swap.</small>'}</div>`;
   btn.disabled=!walletPk||!d.transaction;
-  btn.textContent=walletPk?(swapSide==='buy'?'🟢 Beli sekarang — sign di Phantom':'🔴 Jual sekarang — sign di Phantom'):'Connect Phantom dulu untuk swap';
+  btn.textContent=walletPk?(swapSide==='buy'?'🟢 Beli sekarang — sign di '+walletAdapter.name:'🔴 Jual sekarang — sign di '+walletAdapter.name):'Connect wallet dulu untuk swap';
  }catch(e){qa.innerHTML=`<p class="neg">Quote gagal: ${esc(e.message)}</p><p class="muted" style="font-size:13px">Token sangat baru kadang belum ada rute Jupiter. Coba lagi sebentar, atau pakai link Jupiter di bawah.</p>`}}
 let web3Loading=null;
 function loadWeb3(){if(window.solanaWeb3)return Promise.resolve();
@@ -262,10 +300,12 @@ async function doSwap(){const t=TOKENS.find(x=>x.mint===curMint);if(!t||!lastOrd
   /* Quote segar dengan taker, supaya transaksi tidak basi. */
   await getQuote();if(!lastOrder?.transaction)throw Error('Quote tidak menghasilkan transaksi');
   await loadWeb3();
-  const tx=solanaWeb3.VersionedTransaction.deserialize(Uint8Array.from(atob(lastOrder.transaction),c=>c.charCodeAt(0)));
-  btn.textContent='Tunggu tanda tangan Phantom…';
-  const signed=await phantom().signTransaction(tx);
-  const signedB64=btoa(String.fromCharCode(...signed.serialize()));
+  if(!walletAdapter)throw Error('Connect wallet dulu untuk swap');
+  const unsigned=Uint8Array.from(atob(lastOrder.transaction),c=>c.charCodeAt(0));
+  const tx=solanaWeb3.VersionedTransaction.deserialize(unsigned);
+  btn.textContent='Tunggu tanda tangan '+walletAdapter.name+'…';
+  const signedBytes=await RadarWallet.signTransaction(walletAdapter,tx,unsigned);
+  let signedB64='';for(let i=0;i<signedBytes.length;i+=8192)signedB64+=String.fromCharCode(...signedBytes.subarray(i,i+8192));signedB64=btoa(signedB64);
   btn.textContent='Mengirim via Jupiter…';
   const r=await fetch('/api/swap',{method:'POST',headers:{'content-type':'application/json'},
    body:JSON.stringify({action:'execute',signedTransaction:signedB64,requestId:lastOrder.requestId})});
