@@ -1,0 +1,12 @@
+'use strict';
+// Adapter serverless Vercel. COINGECKO_API_KEY (opsional) hanya di Environment Variables Vercel, tidak pernah ke browser/repo.
+const { launches } = require('../lib/data');
+module.exports = async (req, res) => {
+  try {
+    const d = await launches(req.query && req.query.force === '1');
+    res.setHeader('cache-control', 'public, max-age=30, s-maxage=30, stale-while-revalidate=60');
+    res.status(200).json(d);
+  } catch (e) {
+    res.status(502).json({ error: String((e && e.message) || e) });
+  }
+};
