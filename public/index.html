@@ -325,4 +325,8 @@ $('drawer').onclick=e=>{if(e.target.id==='drawer')closeD()};
 document.querySelectorAll('#presets .chip').forEach(b=>b.onclick=()=>{document.querySelectorAll('#presets .chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');preset=b.dataset.p;render()});
 ['q','minLiq','maxAge','minVol','sort','auth','social','grad','hideBad'].forEach(id=>$(id).addEventListener('input',render));
 $('refresh').onclick=()=>load(true);load();setInterval(()=>load(),60000);
-</script></body></html>
+</script><!-- Analytics privasi-aman: Vercel Web Analytics (tanpa cookie) + counter pageview sederhana tanpa data pribadi -->
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>try{navigator.sendBeacon&&navigator.sendBeacon('/api/stats',new Blob([JSON.stringify({e:'pageview'})],{type:'application/json'}))}catch(e){}</script>
+</body></html>
